@@ -1,37 +1,21 @@
 #pragma once
 #include <stdexcept>
 #include "Sequences.hpp"
+#include "IMap.hpp"
 
 template <typename TKey, typename TValue>
-class IMap 
-{
-public:
-    virtual ~IMap() = default;
-
-    virtual size_t get_size() = 0;
-    virtual size_t get_capacity() = 0;
-    
-    virtual void add(TKey key, TValue value) = 0;
-    virtual void remove(TKey key) = 0;
-
-    virtual TValue get(TKey key) = 0;
-
-    virtual bool contains_key(TKey key) = 0;
-};
-
-template <typename TKey, typename TValue>
-class Map : public IMap<TKey, TValue>
+class Map : public IMap<TKey, TValue> //HashMap
 {
 private:
     struct Key_Value {
         TKey key;
-        TValue value;
+        TValue value; //при любых манипуляциях происходит копирование
 
         Key_Value(const TKey& k, const TValue& v) : key(k), value(v) {}
     };
 
-    Array_Sequence<List_Sequence<Key_Value>> buckets; 
-    std::function<size_t(TKey)> hash_function;
+    Array_Sequence<List_Sequence<Key_Value>> buckets; // smart указатель на Key_Value
+    std::function<size_t(TKey)> hash_function; //по ссылке Tkey
     size_t size;
     size_t capacity;
 
@@ -41,15 +25,15 @@ private:
 public:
     Map(std::function<size_t(TKey)> hash_function, size_t capacity = 16);
     
-    size_t get_size() override;
-    size_t get_capacity() override;
+    size_t get_size() const override;
+    //set_capacity() сделать
     
-    void add(TKey key, TValue value) override;
-    void remove(TKey key) override;
-
-    TValue get(TKey key) override;
-
-    bool contains_key(TKey key) override;
+    Map<TKey, TValue>* add(TKey key, TValue value) override;
+    
+    TValue get(TKey key) const override;
+    
+    bool remove(TKey key) override;
+    bool contains_key(TKey key) const override;
 
 };
 
@@ -61,7 +45,7 @@ Map<TKey, TValue>::Map(std::function<size_t(TKey)> hash_function, size_t capacit
 
 template <typename TKey, typename TValue>
 void Map<TKey, TValue>::rehash() {
-    if (size < capacity * 2) return;
+    if (size < capacity * 2) return; //при remove уменьшать
 
     auto old_buckets = std::move(buckets);
     capacity *= 2;
@@ -69,7 +53,7 @@ void Map<TKey, TValue>::rehash() {
 
     size = 0;
     for (size_t i = 0; i < old_buckets.get_size(); i++) {
-        auto& bucket = old_buckets.get(i);
+        auto& bucket = old_buckets.get(i); //иетраторы или разрущающее копирование
         for (size_t j = 0; j < bucket.get_size(); j++) {
             auto& kv = bucket.get(j);
             this->add(kv.key, kv.value);
@@ -78,52 +62,51 @@ void Map<TKey, TValue>::rehash() {
 }
 
 template <typename TKey, typename TValue>
-size_t Map<TKey, TValue>::get_size() {
+size_t Map<TKey, TValue>::get_size() const {
     return size;
 }
 
 template <typename TKey, typename TValue>
-size_t Map<TKey, TValue>::get_capacity() {
-    return capacity;
-}
-
-template <typename TKey, typename TValue>
-void Map<TKey, TValue>::add(TKey key, TValue value) {
+Map<TKey, TValue>* Map<TKey, TValue>::add(TKey key, TValue value) { // по ссылке
     size_t index = hash_function(key) % capacity;
 
     auto& bucket = buckets.get(index);
 
     for (size_t i = 0; i < bucket.get_size(); i++){
-        Key_Value& kv = bucket.get(i);
+        Key_Value& kv = bucket.get(i); //неэфективный перебор
         if (kv.key == key) {
             bucket.set(i,Key_Value(key, value));
-            return; 
+            return this; 
         }
     }
 
     bucket.append(Key_Value(key, value));
     size++;
-    this->rehash();
+    rehash(); //в начале add
+
+    return this;
 }
 
 template <typename TKey, typename TValue>
-void Map<TKey, TValue>::remove(TKey key) {
+bool Map<TKey, TValue>::remove(TKey key) {
     size_t index = hash_function(key) % capacity;
 
     auto& bucket = buckets.get(index);
 
-    for (size_t i = 0; i < bucket.get_size(); i++){
-        Key_Value& kv = bucket.get(i);
+    for (size_t i = 0; i < bucket.get_size(); i++){ //5 раза цикл повторяется, нужно вынести
+        Key_Value& kv = bucket.get(i); //неэфективный перебор
         if (kv.key == key) {
             bucket.remove(i); 
             size--;
-            return;
+            return true;
         }
     }
+    
+    return false;
 }
 
 template <typename TKey, typename TValue>
-TValue Map<TKey, TValue>::get(TKey key) {
+TValue Map<TKey, TValue>::get(TKey key) const {
     size_t index = hash_function(key) % capacity;
 
     auto& bucket = buckets.get(index);
@@ -138,7 +121,7 @@ TValue Map<TKey, TValue>::get(TKey key) {
 }
 
 template <typename TKey, typename TValue>
-bool Map<TKey, TValue>::contains_key(TKey key) {
+bool Map<TKey, TValue>::contains_key(TKey key) const {
     size_t index = hash_function(key) % capacity;
     
     auto& bucket = buckets.get(index);
