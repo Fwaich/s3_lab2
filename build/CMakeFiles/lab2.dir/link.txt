@@ -1,0 +1,1 @@
+/usr/bin/c++ CMakeFiles/lab2.dir/src/main.cpp.o -o bin/lab2 

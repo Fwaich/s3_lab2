@@ -51,7 +51,7 @@ public:
     Array_Sequence<T>::Array_Sequence(const Array_Sequence<T>& other) : array(other.array) {}
 
     template <typename T>
-Array_Sequence<T>::Array_Sequence(Array_Sequence<T>&& other) noexcept
+    Array_Sequence<T>::Array_Sequence(Array_Sequence<T>&& other) noexcept
     : array(std::move(other.array)) {} 
 
     template <typename T>

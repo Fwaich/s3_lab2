@@ -40,8 +40,6 @@ public:
     List_Sequence<T>& operator=(const List_Sequence<T>& other);
     List_Sequence<T>& operator=(List_Sequence<T>&& other) noexcept;
 
-    // std::string to_string() const override;
-
 };
 
 template <typename T>
