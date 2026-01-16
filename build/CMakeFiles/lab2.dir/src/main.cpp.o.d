@@ -195,10 +195,13 @@ CMakeFiles/lab2.dir/src/main.cpp.o: \
  /home/buben/Prog/labs/2c1s/lab2/include/SmartPtrs/EnableSharedFromThis.hpp \
  /home/buben/Prog/labs/2c1s/lab2/include/SmartPtrs/WeakPtr.hpp \
  /home/buben/Prog/labs/2c1s/lab2/include/SmartPtrs/ControlBlock.hpp \
- /home/buben/Prog/labs/2c1s/lab2/include/Stack/Stack.hpp \
- /home/buben/Prog/labs/2c1s/lab2/include/Histogram/Histogram.hpp \
- /home/buben/Prog/labs/2c1s/lab2/include/Histogram/Range.hpp \
+ /home/buben/Prog/labs/2c1s/lab2/include/Map/TreeMap.hpp \
  /home/buben/Prog/labs/2c1s/lab2/include/BinaryTree/BinaryTree.hpp \
  /home/buben/Prog/labs/2c1s/lab2/include/BinaryTree/TreeNode.hpp \
  /home/buben/Prog/labs/2c1s/lab2/include/BinaryTree/Traversal.hpp \
- /home/buben/Prog/labs/2c1s/lab2/include/BinaryTree/TreeIterator.hpp
+ /home/buben/Prog/labs/2c1s/lab2/include/Stack/Stack.hpp \
+ /home/buben/Prog/labs/2c1s/lab2/include/BinaryTree/TreeIterator.hpp \
+ /home/buben/Prog/labs/2c1s/lab2/include/Utils/Concepts.hpp \
+ /home/buben/Prog/labs/2c1s/lab2/include/Histogram/Histogram.hpp \
+ /home/buben/Prog/labs/2c1s/lab2/include/Histogram/Range.hpp \
+ /home/buben/Prog/labs/2c1s/lab2/include/Utils/Pair.hpp

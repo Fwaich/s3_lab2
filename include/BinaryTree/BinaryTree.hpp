@@ -37,17 +37,27 @@ public:
         root = add_r(root, value);
     }
 
+    T get_min() const {
+        if (!root) throw std::runtime_error("Tree is empty");
+
+        return (find_min_node(root))->data;
+    }
+
+    T get_max() const {
+        if (!root) throw std::runtime_error("Tree is empty");
+
+        return (find_max_node(root))->data;
+    }
+
     TreeIterator<T> iterator() const {
         traversal->reset(root);
         return TreeIterator<T>(traversal);
     }
 
-    void remove(const T& value) {
+    bool remove(const T& value) {
         bool found = false;
         root = remove_r(root, value, found);
-        if (!found) {
-            throw std::runtime_error("No such element");
-        }
+        return found;
     }
 
     void set_traversal(TreeTraversal<T>* new_traversal){
@@ -55,7 +65,7 @@ public:
         traversal = new_traversal;
     }
 
-    bool contains(const T& value) {
+    bool contains(const T& value) const{
         if (find_node_r(root, value)) 
             return true;
         
@@ -78,7 +88,6 @@ public:
         root = nullptr;
     }
 
-
 private:
     tnode* add_r(tnode* node, T value) {
         if (node == nullptr) return new tnode(value);
@@ -94,24 +103,12 @@ private:
         delete node;
     }
 
-    tnode* find_node_r(tnode* node, const T& value) {
+    tnode* find_node_r(tnode* node, const T& value) const {
         if (!node) return nullptr;
         if (value == node->data) return node;
         if (value < node->data) return find_node_r(node->left, value);
         return find_node_r(node->right, value);
     }
-
-    // tnode** find_node_ptr_r(tnode** node, const T& value) {
-    //     if (!*node) return nullptr;
-
-    //     if (value == (*node)->data)
-    //         return node;
-
-    //     if (value < (*node)->data)
-    //         return find_node_ptr_r(&((*node)->left), value);
-
-    //     return find_node_ptr_r(&((*node)->right), value);
-    // }
 
     tnode* clone_subtree_r(tnode* node) {
         if (!node) return nullptr;
@@ -128,7 +125,7 @@ private:
             node->left = remove_r(node->left, value, found);
         } else if (value > node->data) {
             node->right = remove_r(node->right, value, found);
-        } else {
+        } else if (value == node->data){
             found = true;
     
             if (!node->left) {
@@ -148,10 +145,14 @@ private:
         return node;
     }
 
-};
+    tnode* find_min_node(TreeNode<T>* node) const {
+        while (node->left) node = node->left;
+        return node;
+    }
 
-template <typename T>
-TreeNode<T>* find_min_node(TreeNode<T>* node) {
-    while (node->left) node = node->left;
-    return node;
-}
+    tnode* find_max_node(TreeNode<T>* node) const {
+        while (node->right) node = node->right;
+        return node;
+    }
+
+};

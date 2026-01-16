@@ -17,6 +17,12 @@ public:
 
     Stack() : top(nullptr) {}
 
+    ~Stack() {
+        while (!empty()) {
+            pop();
+        }
+    }
+
     Stack* push(const T& data) {
         if (!top) {
             top = new Node{data, nullptr};
@@ -30,7 +36,7 @@ public:
     }
 
     Stack* pop() {
-        if (!top) throw std::runtime_error("No elements in stack");
+        if (this->empty()) throw std::runtime_error("No elements in stack");
 
         Node* temp = top;
         top = top->prev;
@@ -40,7 +46,7 @@ public:
     }
 
     T& get_top() {
-        if (!top) throw std::runtime_error("No elements in stack");
+        if (this->empty()) throw std::runtime_error("No elements in stack");
 
         return top->data;
     }

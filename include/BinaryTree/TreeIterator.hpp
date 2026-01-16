@@ -26,4 +26,12 @@ public:
         throw std::runtime_error("No more elements");
     }
 
+    T& peek() {
+        return (traversal->peek())->data;
+    }
+
+    // void reset() {
+    //     traversal->reset();
+    // }
+
 };

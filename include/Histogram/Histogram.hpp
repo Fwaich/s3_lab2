@@ -1,106 +1,110 @@
 #pragma once
 #include <functional>
 #include "ArraySequence.hpp"
-#include "HashMap.hpp"
+#include "Concepts.hpp"
+#include "TreeMap.hpp"
 #include "Range.hpp"
+#include "Pair.hpp"
 
-template <typename TRange>
-requires Comparable<TRange>
-struct Histogram_Parameters {
-    TRange min_value;
-    TRange max_value;
-    size_t bins_count;
-};
+// template <typename TRange>
+// requires Comparable<TRange> && AddSub<TRange>
+// struct Histogram_Parameters {
+//     TRange min_value;
+//     TRange max_value;
+//     size_t bins_count;
+// };
+
+//в дереве только значения, минимальное и максимальное смотрим по тому что есть в дереве, количество разбиение можно указать
+// и загонять значения в процессе inorder обхода дерева в Array_Sequence<Пара< Пара<TRange, TRange>, int>> построив эти пары рэнжей предварительно
+//сделать пару как отдельный класс универсальный
+//возврашать  Array_Sequence<Пара< Пара<TRange, TRange>, int>>
+//визуалировать выход гистограмы
+//xdg-open приемлемо для визуелизации
+
+// template <typename T>
+// requires AddSub<T>
+// struct Range
+// {
+//     T first;
+//     T second;
+
+//     Range() = default;
+
+//     Range (const T& f, const T& s)
+//         : first(f), second(s) {}
+
+//     bool contains(const T& value) {
+//         return value >= first && value <= second;
+//     }
+// };
+
 
 template <typename TSource, typename TRange>
 class Histogram {
 private:
-    Histogram_Parameters<TRange> params;
+    mutable size_t bins_count;
     std::function<TRange(const TSource&)> criterion;
 
-    Array_Sequence<Range<TRange>> ranges;
-    Hash_Map<Range<TRange>, int> table; 
-
-private:
-    void build_ranges();
+    BinaryTree<TRange> value_tree;
 
 public:
     Histogram(
-        const Histogram_Parameters<TRange>& params,
+        size_t min_bins_count,
         std::function<TRange(const TSource&)> criterion
-    );
+    )
+        : bins_count(min_bins_count),
+          criterion(criterion)
+    {}
 
-    void build(const Sequence<TSource>& data);
-    const Sequence<Range<TRange>>& get_ranges();
-    const IMap<Range<TRange>, int>& get_result() const;
-};
-
-template <typename TSource, typename TRange>
-Histogram<TSource, TRange>::Histogram(
-    const Histogram_Parameters<TRange>& params,
-    std::function<TRange(const TSource&)> criterion
-)   : params(params),
-      criterion(criterion),
-      table([](const Range<TRange>& range) {
-        std::hash<Range<TRange>> hasher;
-        return hasher(range);
-      })
-{
-    build_ranges();
-
-    for (int i = 0; i < ranges.get_size(); i++) {
-        table.add(ranges.get(i), 0);
+    void set_min_bins_count(size_t min_bins_count) {
+        this->bins_count = bins_count;
     }
-}
 
-template <typename TSource, typename TRange>
-void Histogram<TSource, TRange>::build(const Sequence<TSource>& data) {
-    for (int i = 0; i < data.get_size(); i++) {
-        TRange value = criterion(data.get(i));
+    void clear() {
+        value_tree.clear();
+    }
 
-        if (value < params.min_value || value > params.max_value)
-            continue;
-
-        for (int j = 0; j < ranges.get_size(); j++) {
-            Range<TRange>& range = ranges.get(j);
-            if (range.contains(value)) {
-                int count = table.get(range);
-                table.remove(range);
-                table.add(range, count + 1);
-                break;
-            }
+    void add_values(const Sequence<TSource>& data) {
+        for (int i = 0; i < data.get_size(); i++) {
+            TRange value = criterion(data.get(i));
+            value_tree.add(value);
         }
     }
-}
+
+    Array_Sequence< Pair<Range<TRange>, int> > get_result() const {
+        TRange min_value = value_tree.get_min();
+        TRange max_value = value_tree.get_max();
+
+        TRange step = (max_value - min_value) / (bins_count);
+        if (max_value > min_value + (bins_count * step)) {
+            bins_count++;
+        }
+
+        Array_Sequence< Pair<Range<TRange>, int> > result;
+
+        auto it = value_tree.iterator();
+        
+        for (size_t i = 0; i < bins_count; i++) {
+            auto current_range = Range<TRange>(min_value + i * step, min_value + (i + 1) * step);
+            int count = 0;
+            
+            while (it.has_next()) {
+                const TRange& value = it.peek();
+                
+                if (current_range.contains(value)) {
+                    count ++; 
+                    it.next();
+                } else {
+                    break;
+                }
+                
+            }
+            
+            result.append(Pair<Range<TRange>, int>(current_range, count));
+
+        }
 
 
-
-template <typename TSource, typename TRange>
-void Histogram<TSource, TRange>::build_ranges() {
-    ranges.reset();
-
-    TRange step = (params.max_value - params.min_value) / params.bins_count;
-    if (step == TRange{}) step = TRange{1};
-
-    TRange current = params.min_value;
-
-    for (int i = 0; i < params.bins_count; i++) {
-        TRange left = current;
-        TRange right = (i == params.bins_count - 1)
-            ? params.max_value
-            : current + step;
-
-        ranges.append({left, right});
-        current = right;
+        return result;
     }
-}
-
-template <typename TSource, typename TRange>
-const Sequence<Range<TRange>>& Histogram<TSource, TRange>::get_ranges() {
-    return ranges;
-}
-
-template <typename TSource, typename TRange>
-const IMap<Range<TRange>, int>& Histogram<TSource, TRange>::get_result() const {
-    return table;
-}
+};

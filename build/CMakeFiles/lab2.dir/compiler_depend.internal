@@ -11,6 +11,7 @@ CMakeFiles/lab2.dir/src/main.cpp.o
  /home/buben/Prog/labs/2c1s/lab2/include/Histogram/Range.hpp
  /home/buben/Prog/labs/2c1s/lab2/include/Map/HashMap.hpp
  /home/buben/Prog/labs/2c1s/lab2/include/Map/IMap.hpp
+ /home/buben/Prog/labs/2c1s/lab2/include/Map/TreeMap.hpp
  /home/buben/Prog/labs/2c1s/lab2/include/Sequence/ArraySequence.hpp
  /home/buben/Prog/labs/2c1s/lab2/include/Sequence/DynamicArray.hpp
  /home/buben/Prog/labs/2c1s/lab2/include/Sequence/LinkedList.hpp
@@ -22,6 +23,8 @@ CMakeFiles/lab2.dir/src/main.cpp.o
  /home/buben/Prog/labs/2c1s/lab2/include/SmartPtrs/SharedPtr.hpp
  /home/buben/Prog/labs/2c1s/lab2/include/SmartPtrs/WeakPtr.hpp
  /home/buben/Prog/labs/2c1s/lab2/include/Stack/Stack.hpp
+ /home/buben/Prog/labs/2c1s/lab2/include/Utils/Concepts.hpp
+ /home/buben/Prog/labs/2c1s/lab2/include/Utils/Pair.hpp
  /usr/include/alloca.h
  /usr/include/asm-generic/errno-base.h
  /usr/include/asm-generic/errno.h

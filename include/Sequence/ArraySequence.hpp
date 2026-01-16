@@ -34,7 +34,7 @@ public:
 
     Array_Sequence<T>* get_subsequence(int start_index, int end_index) const override;
     Array_Sequence<T>* map(std::function<T(T)> func ) override;
-    Array_Sequence<T>* reset() override;
+    Array_Sequence<T>* clear() override;
 
     Array_Sequence<T>& operator=(const Array_Sequence<T>& other);
     Array_Sequence<T>& operator=(Array_Sequence<T>&& other) noexcept;
@@ -192,7 +192,7 @@ public:
     }
 
     template <typename T>
-    Array_Sequence<T>* Array_Sequence<T>::reset() {
+    Array_Sequence<T>* Array_Sequence<T>::clear() {
         array.reset();
 
         return this;

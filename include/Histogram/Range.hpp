@@ -1,21 +1,9 @@
 #pragma once
 #include <functional>
-#include <concepts>
-
-template<typename V>
-concept Comparable = requires(V a, V b) {
-    {a == b} -> std::convertible_to<bool>;
-    {a != b} -> std::convertible_to<bool>;
-    {a < b} -> std::convertible_to<bool>;
-    {a > b} -> std::convertible_to<bool>;
-    {a <= b} -> std::convertible_to<bool>;
-    {a >= b} -> std::convertible_to<bool>;
-    {a + b} -> std::convertible_to<V>;//отдельный концепт
-    {a - b} -> std::convertible_to<V>;//отдельный концепт
-};
+#include "Concepts.hpp"
 
 template <typename V>
-requires Comparable<V>
+requires Comparable<V> && AddSub<V>
 struct Range {
     V left;
     V right;
@@ -24,13 +12,13 @@ struct Range {
         return value >= left && value <= right;
     }
 
-    bool operator==(const Range<V>& other) const {
-        return left == other.left && right == other.right;
-    }
+    // bool operator==(const Range<V>& other) const {
+    //     return left == other.left && right == other.right;
+    // }
 
-    bool operator==(const V& value) const {
-        return contains(value);
-    }
+    // bool operator==(const V& value) const {
+    //     return contains(value);
+    // }
 };
 
 namespace std {

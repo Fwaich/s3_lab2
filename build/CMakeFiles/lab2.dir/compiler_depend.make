@@ -10,6 +10,7 @@ CMakeFiles/lab2.dir/src/main.cpp.o: /home/buben/Prog/labs/2c1s/lab2/src/main.cpp
   /home/buben/Prog/labs/2c1s/lab2/include/Histogram/Range.hpp \
   /home/buben/Prog/labs/2c1s/lab2/include/Map/HashMap.hpp \
   /home/buben/Prog/labs/2c1s/lab2/include/Map/IMap.hpp \
+  /home/buben/Prog/labs/2c1s/lab2/include/Map/TreeMap.hpp \
   /home/buben/Prog/labs/2c1s/lab2/include/Sequence/ArraySequence.hpp \
   /home/buben/Prog/labs/2c1s/lab2/include/Sequence/DynamicArray.hpp \
   /home/buben/Prog/labs/2c1s/lab2/include/Sequence/LinkedList.hpp \
@@ -21,6 +22,8 @@ CMakeFiles/lab2.dir/src/main.cpp.o: /home/buben/Prog/labs/2c1s/lab2/src/main.cpp
   /home/buben/Prog/labs/2c1s/lab2/include/SmartPtrs/SharedPtr.hpp \
   /home/buben/Prog/labs/2c1s/lab2/include/SmartPtrs/WeakPtr.hpp \
   /home/buben/Prog/labs/2c1s/lab2/include/Stack/Stack.hpp \
+  /home/buben/Prog/labs/2c1s/lab2/include/Utils/Concepts.hpp \
+  /home/buben/Prog/labs/2c1s/lab2/include/Utils/Pair.hpp \
   /usr/include/alloca.h \
   /usr/include/asm-generic/errno-base.h \
   /usr/include/asm-generic/errno.h \
@@ -263,8 +266,6 @@ CMakeFiles/lab2.dir/src/main.cpp.o: /home/buben/Prog/labs/2c1s/lab2/src/main.cpp
 
 /usr/include/x86_64-linux-gnu/c++/13/bits/error_constants.h:
 
-/usr/include/x86_64-linux-gnu/c++/13/bits/ctype_base.h:
-
 /usr/include/x86_64-linux-gnu/c++/13/bits/atomic_word.h:
 
 /usr/include/x86_64-linux-gnu/bits/wchar2.h:
@@ -320,8 +321,6 @@ CMakeFiles/lab2.dir/src/main.cpp.o: /home/buben/Prog/labs/2c1s/lab2/src/main.cpp
 /usr/include/x86_64-linux-gnu/bits/stdio2.h:
 
 /usr/include/x86_64-linux-gnu/bits/stdio2-decl.h:
-
-/usr/include/x86_64-linux-gnu/bits/stdio.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h:
 
@@ -391,13 +390,15 @@ CMakeFiles/lab2.dir/src/main.cpp.o: /home/buben/Prog/labs/2c1s/lab2/src/main.cpp
 
 /usr/include/c++/13/stdexcept:
 
-/usr/include/c++/13/sstream:
-
 /usr/include/x86_64-linux-gnu/bits/wordsize.h:
 
 /usr/include/c++/13/pstl/pstl_config.h:
 
 /usr/include/c++/13/istream:
+
+/usr/include/c++/13/iostream:
+
+/usr/include/c++/13/ios:
 
 /usr/include/c++/13/bits/locale_classes.tcc:
 
@@ -467,6 +468,18 @@ CMakeFiles/lab2.dir/src/main.cpp.o: /home/buben/Prog/labs/2c1s/lab2/src/main.cpp
 
 /usr/include/c++/13/bits/basic_ios.h:
 
+/usr/include/c++/13/bits/node_handle.h:
+
+/usr/include/c++/13/bits/concept_check.h:
+
+/usr/include/c++/13/bits/alloc_traits.h:
+
+/usr/include/c++/13/new:
+
+/usr/include/c++/13/ext/alloc_traits.h:
+
+/usr/include/c++/13/bits/algorithmfwd.h:
+
 /home/buben/Prog/labs/2c1s/lab2/include/Sequence/LinkedList.hpp:
 
 /usr/include/c++/13/backward/binders.h:
@@ -519,12 +532,6 @@ CMakeFiles/lab2.dir/src/main.cpp.o: /home/buben/Prog/labs/2c1s/lab2/src/main.cpp
 
 /usr/include/c++/13/debug/debug.h:
 
-/usr/include/errno.h:
-
-/usr/include/c++/13/bits/functional_hash.h:
-
-/home/buben/Prog/labs/2c1s/lab2/include/SmartPtrs/ControlBlock.hpp:
-
 /usr/include/x86_64-linux-gnu/c++/13/bits/ctype_inline.h:
 
 /home/buben/Prog/labs/2c1s/lab2/include/Sequence/DynamicArray.hpp:
@@ -545,6 +552,16 @@ CMakeFiles/lab2.dir/src/main.cpp.o: /home/buben/Prog/labs/2c1s/lab2/src/main.cpp
 
 /home/buben/Prog/labs/2c1s/lab2/include/BinaryTree/BinaryTree.hpp:
 
+/usr/include/errno.h:
+
+/usr/include/c++/13/bits/functional_hash.h:
+
+/home/buben/Prog/labs/2c1s/lab2/include/SmartPtrs/ControlBlock.hpp:
+
+/usr/include/x86_64-linux-gnu/c++/13/bits/ctype_base.h:
+
+/home/buben/Prog/labs/2c1s/lab2/include/Utils/Concepts.hpp:
+
 /usr/include/c++/13/optional:
 
 /usr/include/c++/13/bits/istream.tcc:
@@ -563,11 +580,19 @@ CMakeFiles/lab2.dir/src/main.cpp.o: /home/buben/Prog/labs/2c1s/lab2/src/main.cpp
 
 /usr/include/c++/13/clocale:
 
+/usr/include/c++/13/bits/enable_special_members.h:
+
 /usr/include/x86_64-linux-gnu/sys/select.h:
 
 /home/buben/Prog/labs/2c1s/lab2/include/SmartPtrs/SharedPtr.hpp:
 
-/usr/include/c++/13/bits/enable_special_members.h:
+/usr/include/c++/13/sstream:
+
+/home/buben/Prog/labs/2c1s/lab2/include/Map/TreeMap.hpp:
+
+/usr/include/x86_64-linux-gnu/bits/stdio.h:
+
+/home/buben/Prog/labs/2c1s/lab2/include/Utils/Pair.hpp:
 
 /usr/include/endian.h:
 
@@ -583,31 +608,21 @@ CMakeFiles/lab2.dir/src/main.cpp.o: /home/buben/Prog/labs/2c1s/lab2/src/main.cpp
 
 /usr/include/c++/13/cerrno:
 
-/usr/include/c++/13/bits/node_handle.h:
-
-/usr/include/c++/13/ios:
-
-/usr/include/c++/13/bits/concept_check.h:
-
-/usr/include/c++/13/bits/alloc_traits.h:
-
-/usr/include/c++/13/new:
-
-/usr/include/c++/13/ext/alloc_traits.h:
-
-/usr/include/c++/13/bits/algorithmfwd.h:
-
 /usr/include/time.h:
 
 /usr/include/c++/13/bits/memoryfwd.h:
 
 /usr/include/c++/13/bits/move.h:
 
+/usr/include/c++/13/bits/sstream.tcc:
+
+/usr/include/c++/13/cwctype:
+
 /usr/include/c++/13/bits/ostream_insert.h:
 
-/usr/include/c++/13/bits/ranges_cmp.h:
-
 /usr/include/c++/13/iosfwd:
+
+/usr/include/c++/13/bits/ranges_cmp.h:
 
 /usr/include/c++/13/bits/predefined_ops.h:
 
@@ -628,10 +643,6 @@ CMakeFiles/lab2.dir/src/main.cpp.o: /home/buben/Prog/labs/2c1s/lab2/src/main.cpp
 /usr/include/c++/13/bits/requires_hosted.h:
 
 /usr/include/c++/13/bits/string_view.tcc:
-
-/usr/include/c++/13/cwctype:
-
-/usr/include/c++/13/bits/sstream.tcc:
 
 /usr/include/c++/13/cstdlib:
 
@@ -738,8 +749,6 @@ CMakeFiles/lab2.dir/src/main.cpp.o: /home/buben/Prog/labs/2c1s/lab2/src/main.cpp
 /usr/include/c++/13/ext/string_conversions.h:
 
 /usr/include/c++/13/ext/type_traits.h:
-
-/usr/include/c++/13/iostream:
 
 /usr/include/c++/13/functional:
 

@@ -1,7 +1,7 @@
 #pragma once
 #include <functional> 
 #include "BinaryTree.hpp"
-#include "ArraySequence.hpp"
+#include "Stack.hpp"
 #include "TreeNode.hpp"
 
 template <typename T>
@@ -10,6 +10,7 @@ public:
     virtual void reset(TreeNode<T>* root) = 0;
     virtual bool has_next() const = 0;
     virtual TreeNode<T>* next() = 0;
+    virtual TreeNode<T>* peek() = 0;
     virtual TreeTraversal<T>* clone() = 0;
     virtual ~TreeTraversal() = default;
 };
@@ -56,6 +57,10 @@ public:
         
         return node;
     }
+
+    TreeNode<T>* peek() override {
+        return node_stack.get_top();
+    }
     
     TreeTraversal<T>* clone() override {
         return new InOrderTraversal<T>();
@@ -100,6 +105,10 @@ public:
         }
         
         return node;
+    }
+
+    TreeNode<T>* peek() override {
+        return node_stack.get_top();
     }
     
     TreeTraversal<T>* clone() override {
