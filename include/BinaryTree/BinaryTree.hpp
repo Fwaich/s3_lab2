@@ -21,16 +21,13 @@ public:
 
 private:
     tnode* root;
-    TreeTraversal<T>* traversal;
 
 public:
-    BinaryTree(TreeTraversal<T>* new_traversal = new InOrderTraversal<T>())
-    : root(nullptr), traversal(new_traversal) {}
+    BinaryTree() : root(nullptr) {}
 
     ~BinaryTree() {
         clear_r(root);
         root = nullptr;
-        delete traversal;
     }
 
     void add(T value) {
@@ -49,7 +46,7 @@ public:
         return (find_max_node(root))->data;
     }
 
-    TreeIterator<T> iterator() const {
+    TreeIterator<T> iterator(TreeTraversal<T>* traversal = new InOrderTraversal<T>()) const {
         traversal->reset(root);
         return TreeIterator<T>(traversal);
     }
@@ -58,11 +55,6 @@ public:
         bool found = false;
         root = remove_r(root, value, found);
         return found;
-    }
-
-    void set_traversal(TreeTraversal<T>* new_traversal){
-        delete traversal;
-        traversal = new_traversal;
     }
 
     bool contains(const T& value) const{
@@ -78,7 +70,7 @@ public:
         tnode* target_node = find_node_r(root, value);
         if (!target_node) throw std::runtime_error("No such element");
 
-        BinaryTree<T>* subtree = new BinaryTree<T>(traversal->clone());
+        BinaryTree<T>* subtree = new BinaryTree<T>();
         subtree->root = clone_subtree_r(target_node);
         return subtree;
     }

@@ -16,6 +16,10 @@ public:
         : traversal(t) 
     {}
 
+    ~TreeIterator() {
+        delete traversal;
+    }
+
     bool has_next() const {
         return traversal->has_next();
     }
@@ -29,9 +33,5 @@ public:
     T& peek() {
         return (traversal->peek())->data;
     }
-
-    // void reset() {
-    //     traversal->reset();
-    // }
 
 };

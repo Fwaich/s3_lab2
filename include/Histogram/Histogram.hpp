@@ -1,8 +1,7 @@
 #pragma once
 #include <functional>
 #include "ArraySequence.hpp"
-#include "Concepts.hpp"
-#include "TreeMap.hpp"
+#include "BinaryTree.hpp"
 #include "Range.hpp"
 #include "Pair.hpp"
 
@@ -21,25 +20,8 @@
 //визуалировать выход гистограмы
 //xdg-open приемлемо для визуелизации
 
-// template <typename T>
-// requires AddSub<T>
-// struct Range
-// {
-//     T first;
-//     T second;
 
-//     Range() = default;
-
-//     Range (const T& f, const T& s)
-//         : first(f), second(s) {}
-
-//     bool contains(const T& value) {
-//         return value >= first && value <= second;
-//     }
-// };
-
-
-template <typename TSource, typename TRange>
+template <typename TSource, typename TRange> //Tvalue?
 class Histogram {
 private:
     mutable size_t bins_count;
@@ -49,7 +31,7 @@ private:
 
 public:
     Histogram(
-        size_t min_bins_count,
+        size_t min_bins_count, //убрвть
         std::function<TRange(const TSource&)> criterion
     )
         : bins_count(min_bins_count),
@@ -92,7 +74,7 @@ public:
                 const TRange& value = it.peek();
                 
                 if (current_range.contains(value)) {
-                    count ++; 
+                    count++; 
                     it.next();
                 } else {
                     break;

@@ -1,8 +1,6 @@
 #include <iostream>
-#include "HashMap.hpp"
-#include "TreeMap.hpp"
-#include "Stack.hpp"
 #include "Histogram.hpp"
+#include "IntegerInput.hpp"
 #include "BinaryTree.hpp"
 
 class Person {
@@ -23,31 +21,7 @@ int main() {
         std::hash<std::string> h;
         return h(key);
     };
-    // Map<std::string, int> map(hash, 8);
-
     
-    // map.add("asd", 1);
-    // map.add("asd2", 1);
-    // map.add("asd3", 1);
-    // map.add("asd4", 1);
-    // map.add("asd5", 1);
-    // map.add("asd6", 1);
-    // map.add("asd7", 1);
-    // map.add("asd8", 1);
-    // map.add("asd9", 1);
-    // map.add("asd10", 1);
-
-    // std::cout << map.get("asd") << std::endl;
-    // map.remove("asd");
-
-    // Array_Sequence<List_Sequence<int>> arr(1);
-    // List_Sequence<int>& a = arr.get(0);
-    // a.append(2332);
-    // auto ar = std::move(arr);
-    // arr = Array_Sequence<List_Sequence<int>>();
-
-    // Histogram_Parameters<int> params{0, 100, 5};
-
     Person a(5);
     Person a1(2);
     Person a2(25);
@@ -97,58 +71,23 @@ int main() {
         std::cout << p.second << std::endl;
     }
 
-    // auto& ranges = histogram.get_ranges();
-    // auto& result = histogram.get_result();
+    // Histogram<int, int>(3, [](const int& n) {return n;});
 
-    // histogram.add_values(people2);
-    // for (int i = 0; i < ranges.get_size(); i++) {
-    //     const Range<int>& range = ranges.get(i); 
-    //     std::cout << result.get(range) << std::endl;
+    // bool running = true;
+    // while (running) {
+    //     std::cout << "Menu:"
+    //               << "1.Add values"
+    //               << "2.Set bins count"
+    //               << "3.Clear histogram"
+    //               << "0.Exit"
+    //             ;
+
+    //     int opt = get_integer_input("Your choice:");
+    //     switch (opt) {
+
+    //     }
+        
     // }
-
-    // BinaryTree<int> a;
-
-    // a.add(1);
-    // a.add(-10);
-    // a.add(29);
-    // a.add(-15);
-
-    
-    // if (a.remove(-10)) {
-    //     std::cout << "da" << std::endl;
-    // } else {
-    //     std::cout << "net" << std::endl;
-    // }
-
-    // std::cout << a.get_max() << std::endl;
-    // std::cout << a.get_min() << std::endl;
-
-
-    // auto it = a.iterator();
-    // while (it.has_next()) {
-    //     std::cout << it.next() << std::endl;
-    // }
-
-    // a.add(29);
-    // a.add(-15);
-    // if (a.contains(12)) {
-    //     std::cout << "da" << std::endl;
-    // } else {
-    //     std::cout << "net" << std::endl;
-    // }
-
-    // it = a.iterator();
-    // while (it.has_next()) {
-    //     std::cout << it.next() << std::endl;
-    // }
-
-    // Tree_Map<std::string, int> map;
-
-    // map.add("a", 2);
-    // map.remove("a");
-
-    // std::cout << map.contains_key("a") << std::endl;
-
 
     return 1;
 }
