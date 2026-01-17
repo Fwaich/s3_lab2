@@ -1,7 +1,6 @@
 #pragma once
 #include <functional>
 #include <stdexcept>
-#include <algorithm>
 #include "TreeNode.hpp"
 #include "Traversal.hpp"
 #include "TreeIterator.hpp"
@@ -91,9 +90,9 @@ private:
 
         int max_h;
         if (height_of(n->left) >= height_of(n->right)) {
-            max_h = height_of(n->left)
+            max_h = height_of(n->left);
         } else {
-            max_h = height_of(n->right)
+            max_h = height_of(n->right);
         }
 
         n->height = 1 + max_h;

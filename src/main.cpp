@@ -29,7 +29,7 @@ int main() {
                       << "2.Set bins count\n"
                       << "3.Clear histogram\n"
                       << "4.Get result in console\n"
-                      << "4.Visualize\n"
+                      << "5.Visualize result\n"
                       << "0.Exit\n"
                     ;
     
@@ -62,10 +62,10 @@ int main() {
                 }
     
                 case 4:{
-                    auto map = histogram.get_result();
+                    auto result = histogram.get_result();
     
-                    for (int i = 0; i < map.get_size(); i++) {
-                        auto& pair = map.get(i);
+                    for (int i = 0; i < result.get_size(); i++) {
+                        auto& pair = result.get(i);
                         auto& cur_range = pair.first;
     
                         std::cout << "[" << cur_range.left << ", " << cur_range.right << "): ";
@@ -78,10 +78,10 @@ int main() {
                     auto result = histogram.get_result();
     
                     const std::string exe_dir = dirname_of(get_exe_path());
-                    const std::string project_root = parent_n(exe_dir, 2);
-    
-                    const std::string python = join_path(project_root, ".venv/bin/python");
-                    const std::string script = join_path(project_root, "scripts/plot_hist.py");
+                    const std::string lab_root = parent_n(exe_dir, 2);
+
+                    const std::string python = join_path(lab_root, ".venv/bin/python");
+                    const std::string script = join_path(lab_root, "scripts/plot_hist.py");
     
                     const std::string csv_file = "/tmp/histogram.csv";
                     const std::string svg_file = "/tmp/histogram.svg";
