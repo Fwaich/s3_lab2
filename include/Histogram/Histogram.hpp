@@ -24,22 +24,21 @@
 template <typename TSource, typename TRange> //Tvalue?
 class Histogram {
 private:
-    mutable size_t bins_count;
+    size_t min_bins_count;
     std::function<TRange(const TSource&)> criterion;
 
     BinaryTree<TRange> value_tree;
 
 public:
     Histogram(
-        size_t min_bins_count, //убрвть
         std::function<TRange(const TSource&)> criterion
     )
-        : bins_count(min_bins_count),
+        : min_bins_count(0),
           criterion(criterion)
     {}
 
     void set_min_bins_count(size_t min_bins_count) {
-        this->bins_count = bins_count;
+        this->min_bins_count = min_bins_count;
     }
 
     void clear() {
@@ -54,11 +53,16 @@ public:
     }
 
     Array_Sequence< Pair<Range<TRange>, int> > get_result() const {
+        if (min_bins_count == 0) throw std::runtime_error("Incorrect bins count");
+        if (value_tree.empty()) throw std::runtime_error("Histogram is empty");
         TRange min_value = value_tree.get_min();
         TRange max_value = value_tree.get_max();
+        size_t bins_count = min_bins_count;
 
         TRange step = (max_value - min_value) / (bins_count);
-        if (max_value > min_value + (bins_count * step)) {
+        if (step == TRange{0}) step = TRange{1};
+
+        if (max_value >= min_value + (bins_count * step)) {
             bins_count++;
         }
 

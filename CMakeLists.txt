@@ -29,51 +29,30 @@ include_directories(
     include/Utils
 )
 
-# add_library(${PROJECT_NAME}_lib
-#     src/exceptions.cpp
-#     src/LazyInit.cpp
-#     src/IntegerInput.cpp
-# )
+add_library(${PROJECT_NAME}_lib
+    src/IntegerInput.cpp
+    src/PathFinders.cpp
+)
 
 add_executable(${PROJECT_NAME}
     src/main.cpp
 )
 
-# target_link_libraries(${PROJECT_NAME} ${PROJECT_NAME}_lib)
+target_link_libraries(${PROJECT_NAME} ${PROJECT_NAME}_lib)
 
-# option(BUILD_TESTS "Build tests" OFF)
+option(BUILD_TESTS "Build tests" OFF)
 
-# if(BUILD_TESTS)
-#     enable_testing()
+if(BUILD_TESTS)
+    enable_testing()  
+
+    add_executable(HistogramTests
+        tests/HistogramTests.cpp
+    )
+
+    target_link_libraries(HistogramTests 
+        ${PROJECT_NAME}_lib 
+        GTest::gtest_main 
+    )
+    add_test(NAME HistogramTests COMMAND HistogramTests)
     
-
-#     add_executable(LazyReadOnlyStreamTests
-#         tests/LazyReadOnlyStreamTests.cpp
-#     )
-
-#     target_link_libraries(LazyReadOnlyStreamTests 
-#         ${PROJECT_NAME}_lib 
-#         GTest::gtest_main 
-#     )
-#     add_test(NAME LazyReadOnlyStreamTests COMMAND LazyReadOnlyStreamTests)
-    
-
-#     add_executable(LazySequenceTests
-#         tests/LazySequenceTests.cpp
-#     )
-#     target_link_libraries(LazySequenceTests 
-#         ${PROJECT_NAME}_lib 
-#         GTest::gtest_main 
-#     )
-#     add_test(NAME LazySequenceTests COMMAND LazySequenceTests)
-    
-
-#     add_executable(SmartPtrsTests
-#         tests/SmartPtrsTests.cpp
-#     )
-#     target_link_libraries(SmartPtrsTests 
-#         ${PROJECT_NAME}_lib 
-#         GTest::gtest_main 
-#     )
-#     add_test(NAME SmartPtrsTests COMMAND SmartPtrsTests)
-# endif()
+endif()

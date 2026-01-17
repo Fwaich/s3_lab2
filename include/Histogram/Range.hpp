@@ -9,7 +9,7 @@ struct Range {
     V right;
 
     bool contains(const V& value) const {
-        return value >= left && value <= right;
+        return value >= left && value < right;
     }
 
     // bool operator==(const Range<V>& other) const {
